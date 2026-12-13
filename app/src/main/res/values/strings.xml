@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Ultron</string>
+    <string name="notification_channel_service">Ultron Neural Core</string>
+    <string name="notification_channel_lockscreen">Ultron Lock Screen Replies</string>
+    <string name="permission_mic_title">Microphone Neural Link</string>
+    <string name="permission_mic_desc">Grant microphone access so Ultron can listen continuously in silent mode and reply hands-free.</string>
+    <string name="permission_notif_desc">Allow notifications to keep Ultron active until you turn it off and display lock-screen responses.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Ultron",
+  "description": "Futuristic always-on AI voice assistant and device automation hub with Matrix glassmorphism UI, silent background listening, lock-screen voice replies, custom AI naming, and optional free API key support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

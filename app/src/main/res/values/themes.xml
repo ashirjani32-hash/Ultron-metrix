@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Ultron" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/matrix_void</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Ultron.LockScreen" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/matrix_void</item>
+        <item name="android:showWhenLocked">true</item>
+        <item name="android:turnScreenOn">true</item>
+    </style>
+</resources>
