@@ -8,7 +8,5 @@
 
     <style name="Theme.Ultron.LockScreen" parent="android:Theme.DeviceDefault.NoActionBar">
         <item name="android:windowBackground">@color/matrix_void</item>
-        <item name="android:showWhenLocked">true</item>
-        <item name="android:turnScreenOn">true</item>
     </style>
 </resources>

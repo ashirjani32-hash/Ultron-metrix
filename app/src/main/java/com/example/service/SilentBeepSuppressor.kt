@@ -2,7 +2,6 @@ package com.example.service
 
 import android.content.Context
 import android.media.AudioManager
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 
@@ -25,41 +24,39 @@ class SilentBeepSuppressor(context: Context) {
 
     fun enableSilentMicWindow(suppressTransitionMusicChime: Boolean = true) {
         runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                if (!suppressed) {
-                    prevSystemMuted = audioManager.isStreamMute(AudioManager.STREAM_SYSTEM)
-                    prevNotificationMuted = audioManager.isStreamMute(AudioManager.STREAM_NOTIFICATION)
-                    if (!prevSystemMuted) {
-                        audioManager.adjustStreamVolume(
-                            AudioManager.STREAM_SYSTEM,
-                            AudioManager.ADJUST_MUTE,
-                            0
-                        )
-                    }
-                    if (!prevNotificationMuted) {
-                        audioManager.adjustStreamVolume(
-                            AudioManager.STREAM_NOTIFICATION,
-                            AudioManager.ADJUST_MUTE,
-                            0
-                        )
-                    }
-                    suppressed = true
+            if (!suppressed) {
+                prevSystemMuted = audioManager.isStreamMute(AudioManager.STREAM_SYSTEM)
+                prevNotificationMuted = audioManager.isStreamMute(AudioManager.STREAM_NOTIFICATION)
+                if (!prevSystemMuted) {
+                    audioManager.adjustStreamVolume(
+                        AudioManager.STREAM_SYSTEM,
+                        AudioManager.ADJUST_MUTE,
+                        0
+                    )
                 }
-
-                if (suppressTransitionMusicChime && !musicMutedTemporarily) {
-                    prevMusicMuted = audioManager.isStreamMute(AudioManager.STREAM_MUSIC)
-                    if (!prevMusicMuted) {
-                        audioManager.adjustStreamVolume(
-                            AudioManager.STREAM_MUSIC,
-                            AudioManager.ADJUST_MUTE,
-                            0
-                        )
-                        musicMutedTemporarily = true
-                    }
+                if (!prevNotificationMuted) {
+                    audioManager.adjustStreamVolume(
+                        AudioManager.STREAM_NOTIFICATION,
+                        AudioManager.ADJUST_MUTE,
+                        0
+                    )
                 }
-                handler.removeCallbacks(unmuteMusicRunnable)
-                handler.postDelayed(unmuteMusicRunnable, 360L)
+                suppressed = true
             }
+
+            if (suppressTransitionMusicChime && !musicMutedTemporarily) {
+                prevMusicMuted = audioManager.isStreamMute(AudioManager.STREAM_MUSIC)
+                if (!prevMusicMuted) {
+                    audioManager.adjustStreamVolume(
+                        AudioManager.STREAM_MUSIC,
+                        AudioManager.ADJUST_MUTE,
+                        0
+                    )
+                    musicMutedTemporarily = true
+                }
+            }
+            handler.removeCallbacks(unmuteMusicRunnable)
+            handler.postDelayed(unmuteMusicRunnable, 360L)
         }
     }
 
@@ -67,7 +64,7 @@ class SilentBeepSuppressor(context: Context) {
         handler.removeCallbacks(unmuteMusicRunnable)
         if (!musicMutedTemporarily) return
         runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !prevMusicMuted) {
+            if (!prevMusicMuted) {
                 audioManager.adjustStreamVolume(
                     AudioManager.STREAM_MUSIC,
                     AudioManager.ADJUST_UNMUTE,
@@ -82,21 +79,19 @@ class SilentBeepSuppressor(context: Context) {
         restoreMusicStreamOnly()
         if (!suppressed) return
         runCatching {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                if (!prevSystemMuted) {
-                    audioManager.adjustStreamVolume(
-                        AudioManager.STREAM_SYSTEM,
-                        AudioManager.ADJUST_UNMUTE,
-                        0
-                    )
-                }
-                if (!prevNotificationMuted) {
-                    audioManager.adjustStreamVolume(
-                        AudioManager.STREAM_NOTIFICATION,
-                        AudioManager.ADJUST_UNMUTE,
-                        0
-                    )
-                }
+            if (!prevSystemMuted) {
+                audioManager.adjustStreamVolume(
+                    AudioManager.STREAM_SYSTEM,
+                    AudioManager.ADJUST_UNMUTE,
+                    0
+                )
+            }
+            if (!prevNotificationMuted) {
+                audioManager.adjustStreamVolume(
+                    AudioManager.STREAM_NOTIFICATION,
+                    AudioManager.ADJUST_UNMUTE,
+                    0
+                )
             }
             suppressed = false
         }

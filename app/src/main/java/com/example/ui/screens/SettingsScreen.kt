@@ -319,7 +319,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                "Voice Speed: ${String.format("%.2fx", settings.ttsSpeechRate)}",
+                "Voice Speed: ${String.format(java.util.Locale.US, "%.2fx", settings.ttsSpeechRate)}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextPrimary
             )
@@ -331,7 +331,7 @@ fun SettingsScreen(
             )
 
             Text(
-                "Voice Pitch: ${String.format("%.2f", settings.ttsPitch)}",
+                "Voice Pitch: ${String.format(java.util.Locale.US, "%.2f", settings.ttsPitch)}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextPrimary
             )
